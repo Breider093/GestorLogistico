@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <title>Vincular Producto</title>
+
+    <!-- Normalize V8.0.1 -->
+    <link rel="stylesheet" href="{% static 'css/normalize.css' %}">
+
+    <!-- Bootstrap V4.3 -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+
+    <!-- Bootstrap Material Design V4.0 -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap-material-design.min.css' %}">
+
+    <!-- Font Awesome V5.9.0 -->
+    <link rel="stylesheet" href="{% static 'css/all.css' %}">
+
+    <!-- jQuery Custom Content Scroller V3.1.5 -->
+    <link rel="stylesheet" href="{% static 'css/jquery.mCustomScrollbar.css' %}">
+
+    <!-- General Styles -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Preload Styles -->
+    <link rel="stylesheet" href="{% static 'css/preload.css' %}">
+</head>
+<body>
+    <!-- Main container -->
+    <main class="full-box main-container">
+        <!-- Page content -->
+        <section class="full-box page-content">
+            <!-- Page header -->
+            <div class="full-box page-header">
+                <h3 class="text-left">
+                    <i class="fas fa-link fa-fw"></i> &nbsp; VINCULAR PRODUCTO
+                </h3>
+                <p class="text-justify">
+                    En esta sección puedes vincular productos a categorías o proveedores. Completa los campos requeridos para realizar la vinculación correctamente.
+                </p>
+            </div>
+
+            <!-- Navigation tabs -->
+            <div class="container-fluid">
+                <ul class="full-box list-unstyled page-nav-tabs">
+                    <li>
+                        <a href="{% url 'crear_producto' %}"><i class="fas fa-plus fa-fw"></i> &nbsp; AGREGAR PRODUCTO</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'listar_productos' %}"><i class="fas fa-clipboard-list fa-fw"></i> &nbsp; LISTA DE PRODUCTOS</a>
+                    </li>
+                    <li>
+                        <a class="active" href="{% url 'vincular_producto' %}"><i class="fas fa-link fa-fw"></i> &nbsp; VINCULAR PRODUCTO</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Formulario de vinculación -->2
+            <div class="container-fluid">
+                <form action="" method="POST" class="form-neon">
+                    {% csrf_token %}
+                    <fieldset>
+                        <legend><i class="fas fa-box"></i> &nbsp; Formulario de vincular Producto a proveedores</legend>
+                        <div class="container-fluid">
+                            <div class="row">
+                                <div class="col-12 col-md-6">
+                                    <div class="form-group">
+                                        <label for="producto" class="bmd-label-floating">Producto *</label>
+                                        <select class="form-control" id="producto" name="producto" required>
+                                            <option value="" disabled selected>Seleccionar *</option>
+                                            {% for producto in productos %}
+                                            <option value="{{ producto.id_producto }}">{{ producto.nombre }} ({{ producto.codigo }})</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="form-group">
+                                        <label for="proveedor" class="bmd-label-floating">Proveedor *</label>
+                                        <select class="form-control" id="proveedor" name="proveedor" required>
+                                            <option value="" disabled selected>Seleccionar *</option>
+                                            {% for proveedor in proveedores %}
+                                            <option value="{{ proveedor.id }}">{{ proveedor.nombre }} ({{ proveedor.nit }})</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="form-group">
+                                        <label for="subarriendo" class="bmd-label-floating">Subarriendo</label>
+                                        <input type="text" class="form-control" id="subarriendo" name="subarriendo" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 d-flex align-items-center">
+                                    <div class="form-group mb-0">
+                                        <label for="habilitado" class="bmd-label-floating">Habilitado</label>
+                                        <div>
+                                            <input type="checkbox" id="habilitado" name="habilitado" style="width:32px; height:32px;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <p class="text-left mt-4">
+                        <button type="submit" class="btn btn-success" style="min-width:180px;">
+                            <i class="fas fa-link"></i> Vincular Producto
+                        </button>
+                        <button type="reset" class="btn btn-danger" style="min-width:140px;">
+                            Cancelar
+                        </button>
+                    </p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts necesarios -->
+    <script src="{% static 'js/jquery-3.4.1.min.js' %}"></script>
+    <script src="{% static 'js/popper.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/jquery.mCustomScrollbar.concat.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap-material-design.min.js' %}"></script>
+    <script>
+        $(document).ready(function() { $('body').bootstrapMaterialDesign(); });
+    </script>
+    <script src="{% static 'js/components.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+
+    <!-- Script para manejar la precarga -->
+    <script>
+        window.addEventListener('load', function() {
+            document.body.classList.add('loaded');
+        });
+    </script>
+</body>
+</html>

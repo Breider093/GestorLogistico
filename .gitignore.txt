@@ -1,0 +1,22 @@
+# Entorno virtual
+venv/
+
+# Archivos Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Variables de entorno
+.env
+*.env
+
+# SQLite (si lo usas)
+*.sqlite3
+
+# Configuraciones de IDE
+.vscode/
+.idea/
+
+# Otros archivos innecesarios
+.DS_Store
+Thumbs.db

@@ -1,0 +1,147 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <title>Lista de Productos</title>
+
+    <!-- Normalize V8.0.1 -->
+    <link rel="stylesheet" href="{% static 'css/normalize.css' %}">
+
+    <!-- Bootstrap V4.3 -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+
+    <!-- Bootstrap Material Design V4.0 -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap-material-design.min.css' %}">
+
+    <!-- Font Awesome V5.9.0 -->
+    <link rel="stylesheet" href="{% static 'css/all.css' %}">
+
+    <!-- jQuery Custom Content Scroller V3.1.5 -->
+    <link rel="stylesheet" href="{% static 'css/jquery.mCustomScrollbar.css' %}">
+
+    <!-- General Styles -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Preload Styles -->
+    <link rel="stylesheet" href="{% static 'css/preload.css' %}">
+</head>
+<body>
+    <!-- Main container -->
+    <main class="full-box main-container">
+        <!-- Page content -->
+        <section class="full-box page-content">
+            <!-- Page header -->
+            <div class="full-box page-header">
+                <h3 class="text-left">
+                    <i class="fas fa-clipboard-list fa-fw"></i> &nbsp; LISTA DE PRODUCTOS
+                </h3>
+                <p class="text-justify">
+                    En esta sección puedes ver todos los productos registrados en el sistema, buscar productos específicos y realizar acciones como editar o eliminar.
+                </p>
+            </div>
+
+            <div class="container-fluid">
+                <ul class="full-box list-unstyled page-nav-tabs">
+                    <li>
+                        <a href="{% url 'crear_producto' %}"><i class="fas fa-plus fa-fw"></i> &nbsp; AGREGAR PRODUCTO</a>
+                    </li>
+                    <li>
+                        <a class="active" href="{% url 'listar_productos' %}"><i class="fas fa-clipboard-list fa-fw"></i> &nbsp; LISTA DE PRODUCTOS</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'productos_vinculados' %}"><i class="fas fa-link fa-fw"></i> &nbsp; VINCULAR PRODUCTO</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Content here -->
+            <div class="container-fluid">
+                <!-- Botón Crear producto -->
+                <div class="mb-4">
+                    <a href="{% url 'crear_producto' %}" class="btn btn-info">
+                        <i class="fas fa-plus"></i> Crear producto
+                    </a>
+                    <a href="#" class="btn btn-success float-right">
+                        <i class="fas fa-file-pdf"></i> PDF
+                    </a>
+                </div>
+
+                <!-- Barra de búsqueda de productos -->
+                <form action="{% url 'buscar_producto' %}" method="post" class="mb-4">
+                    {% csrf_token %}
+                    <div class="form-group row">
+                        <label for="filtro" class="col-sm-2 col-form-label">Producto</label>
+                        <div class="col-sm-6">
+                            <input type="text" id="filtro" name="filtro" class="form-control" autocomplete="off" placeholder="Buscar producto...">
+                        </div>
+                        <div class="col-sm-2">
+                            <input class="btn btn-success" type="submit" value="Filtrar">
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Tabla de productos -->
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Descripción</th>
+                                <th>Tipo Producto</th>
+                                <th>Peso</th>
+                                <th>Precio Alquiler</th>
+                                <th>Precio Reposición</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for producto in productos %}
+                            <tr>
+                                <td>{{ producto.codigo }}</td>
+                                <td>{{ producto.nombre }}</td>
+                                <td>{{ producto.tipo_producto }}</td>
+                                <td>{{ producto.peso_kg }} Kgr</td>
+                                <td>${{ producto.precio_alquiler }}</td>
+                                <td>${{ producto.precio_reposicion }}</td>
+                                <td>
+                                    <div class="btn-group">
+                                        <a href="{% url 'editar_producto' producto.codigo %}" class="btn btn-info btn-sm">
+                                            <i class="fas fa-edit"></i> Editar
+                                        </a>
+                                        <button class="btn btn-danger btn-sm">
+                                            <i class="fas fa-trash"></i> Eliminar
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="7" class="text-center">No hay productos registrados.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts necesarios -->
+    <script src="{% static 'js/jquery-3.4.1.min.js' %}"></script>
+    <script src="{% static 'js/popper.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/jquery.mCustomScrollbar.concat.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap-material-design.min.js' %}"></script>
+    <script>
+        $(document).ready(function() { $('body').bootstrapMaterialDesign(); });
+        window.addEventListener('load', function() {
+            document.body.classList.add('loaded');
+        });
+    </script>
+    <script src="{% static 'js/components.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

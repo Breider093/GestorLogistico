@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Companies - INNOVATESHOP</title>
+    <link rel="stylesheet" href="../static/styles/companies.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <main class="mainContainer">
+        <section class="mainContainer__dashboard">
+            <div class="mainContainer__dashboard__inputs">
+                <div class="head__container">
+                    <div class="input__container">
+                        <input type="text" placeholder="Search company" id="searchCompany">
+                        <i class="fa-solid fa-search"></i>
+                        <span>|</span>
+                        <select name="" data="not">
+                            <option value="">Name</option>
+                            <option value="">Nit</option>
+                        </select>
+                    </div>
+                    <button id="buttonCompany" class="buttonNewCompany">New Company</button>
+                </div>
+            </div>
+            <article class="scroll-container" id="scrollContainer">
+                <template id="template-card">
+                    <div class="card" id="card">
+                        <div class="chart__left chart">
+                            <div class="chart__name">
+                                <h4 id="card__key__name">Name</h4>
+                                <span id="card__name"></span>
+                            </div>
+                            <div class="chart__ubication">
+                                <h4 id="card__key__ubication">Ubication</h4>
+                                <span id="card__ubication"></span>
+                            </div>
+                            <div class="chart__time">
+                                <h4 id="card__key__time">Time</h4>
+                                <span id="card__time"></span>
+                            </div>
+                            <div class="chart__email">
+                                <h4 id="card__key__correo">Correo</h4>
+                                <span id="card__email"></span>
+                            </div>
+                        </div>
+                        <div class="chart__right chart">
+                            <div class="chart__nit">
+                                <h4 id="card__key__nit">NIT</h4>
+                                <span id="card__nit"></span>
+                            </div>
+                            <div class="chart__status">
+                                <h4 id="card__key__status">Status</h4>
+                                <span id="card__active"></span>
+                            </div>
+                            <div class="chart__modules">
+                                <h4 id="card__key__modules">Modules</h4>
+                                <span id="card__modules"></span>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </article>
+        </section>
+        <div class="loaderContainer" style="display: none;">
+            <div class="loader"></div>
+        </div>
+    </main>
+    <script src="../static/controllers/companies.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html> 

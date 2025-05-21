@@ -1,0 +1,172 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <title>Listado de Productos Vinculados</title>
+
+    <!-- Normalize V8.0.1 -->
+    <link rel="stylesheet" href="{% static 'css/normalize.css' %}">
+    <!-- Bootstrap V4.3 -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <!-- Bootstrap Material Design V4.0 -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap-material-design.min.css' %}">
+    <!-- Font Awesome V5.9.0 -->
+    <link rel="stylesheet" href="{% static 'css/all.css' %}">
+    <!-- jQuery Custom Content Scroller V3.1.5 -->
+    <link rel="stylesheet" href="{% static 'css/jquery.mCustomScrollbar.css' %}">
+    <!-- General Styles -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- Preload Styles -->
+    <link rel="stylesheet" href="{% static 'css/preload.css' %}">
+</head>
+<body>
+    <!-- Main container -->
+    <main class="full-box main-container">
+        <!-- Navigation tabs -->
+        <div class="container-fluid">
+            <ul class="full-box list-unstyled page-nav-tabs">
+                <li>
+                    <a href="{% url 'crear_producto' %}">
+                        <i class="fas fa-plus fa-fw"></i> &nbsp; AGREGAR PRODUCTO
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'listar_productos' %}">
+                        <i class="fas fa-clipboard-list fa-fw"></i> &nbsp; LISTA DE PRODUCTOS
+                    </a>
+                </li>
+                <li>
+                    <a class="active" href="{% url 'vincular_producto' %}">
+                        <i class="fas fa-link fa-fw"></i> &nbsp; VINCULAR PRODUCTO
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Page content -->
+        <section class="full-box page-content">
+            <!-- Page header -->
+            <div class="full-box page-header">
+                <h3 class="text-left">
+                    <i class="fas fa-clipboard-list fa-fw"></i> &nbsp; LISTADO DE PRODUCTOS VINCULADOS
+                </h3>
+                <p class="text-justify">
+                    Gestión y visualización de productos vinculados a proveedores en el sistema.
+                </p>
+            </div>
+
+            <!-- Content -->
+            <div class="container-fluid">
+                <!-- Action buttons -->
+                <div class="row mb-4">
+                    <div class="col-12 col-md-6">
+                        <a href="{% url 'vincular_producto' %}" class="btn btn-success">
+                            <i class="fas fa-plus"></i> Vincular Producto
+                        </a>
+                    </div>
+                    <div class="col-12 col-md-6 text-right">
+                        <a href="#" class="btn btn-success">
+                            <i class="fas fa-file-pdf"></i> PDF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Search bar -->
+                <div class="row mb-4">
+                    <div class="col-12 col-md-6">
+                        <div class="form-group">
+                            <label for="txtBusqueda">Producto</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="txtBusqueda" placeholder="Buscar producto...">
+                                <div class="input-group-append">
+                                    <button class="btn btn-success" type="button">Filtrar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products table -->
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Descripción</th>
+                                <th>Proveedor</th>
+                                <th>Precio sub-Alquiler</th>
+                                <th>Habilitado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for producto in productos_vinculados %}
+                            <tr>
+                                <td>{{ producto.codigo }}</td>
+                                <td>{{ producto.descripcion }}</td>
+                                <td>{{ producto.proveedor }}</td>
+                                <td>${{ producto.precio_subalquiler }}</td>
+                                <td>
+                                    <span class="badge {% if producto.habilitado %}badge-success{% else %}badge-danger{% endif %}">
+                                        {{ producto.habilitado|yesno:"true,false" }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-secondary btn-sm dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+                                            <i class="fas fa-cog"></i>
+                                        </button>
+                                        <div class="dropdown-menu">
+                                            <a class="dropdown-item" href="#">
+                                                <i class="fas fa-tools"></i> Mantenimiento
+                                            </a>
+                                            <a class="dropdown-item" href="#">
+                                                <i class="fas fa-history"></i> Historial
+                                            </a>
+                                            <a class="dropdown-item" href="#">
+                                                <i class="fas fa-edit"></i> Editar
+                                            </a>
+                                            <a class="dropdown-item text-danger" href="#">
+                                                <i class="fas fa-trash"></i> Eliminar
+                                            </a>
+                                            <a class="dropdown-item" href="#">
+                                                <i class="fas fa-project-diagram"></i> Trazabilidad
+                                            </a>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center">No hay productos vinculados registrados</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts necesarios -->
+    <script src="{% static 'js/jquery-3.4.1.min.js' %}"></script>
+    <script src="{% static 'js/popper.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/jquery.mCustomScrollbar.concat.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap-material-design.min.js' %}"></script>
+    <script>
+        $(document).ready(function() { $('body').bootstrapMaterialDesign(); });
+    </script>
+    <script src="{% static 'js/components.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+
+    <!-- Script para manejar la precarga -->
+    <script>
+        window.addEventListener('load', function() {
+            document.body.classList.add('loaded');
+        });
+    </script>
+</body>
+</html>
